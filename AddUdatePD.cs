@@ -177,7 +177,9 @@ namespace Nephro_WinForm
 
         private void AddUdatePD_Load(object sender, EventArgs e)
         {
-
+            txtPatientName.RightToLeft = RightToLeft.Yes;
+            txtPatientName.TextAlignment = ContentAlignment.MiddleRight;
+            
             dtpStartDate.Value = DateTime.Now;
               _LoadData();
 
@@ -275,7 +277,7 @@ namespace Nephro_WinForm
             if(info.Photo != null)
                 pbPhoto.Image = ByteToImage(info.Photo);
 
-            txtPatientName.Text = info.FirstName + " " + info.LastName;
+            txtPatientName.Text =  info.FirstName + " " + info.LastName;
         }
 
         private void txtPateintID_Validating(object sender, CancelEventArgs e)
@@ -309,6 +311,8 @@ namespace Nephro_WinForm
             ((Guna2TextBox)sender).SelectionStart = ((Guna2TextBox)sender).Text.Length; //ينقل المؤشر بعد الذف لاخر الكلمة
 
         }
+
+        
 
         //private void txtPateintID_KeyDown(object sender, KeyEventArgs e)
         //{

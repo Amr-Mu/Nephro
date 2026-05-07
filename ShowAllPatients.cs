@@ -35,38 +35,31 @@ namespace Nephro_WinForm
                // this.Dispose();
             }
 
-            // اضاقة عمود من نوع  image  لتخزين الصور 
-            // if (!dt.Columns.Contains("PhotoImage"))
-            //  dt.Columns.Add("PhotoImage", typeof(Image));
+            DataGridViewAllPatients.AutoGenerateColumns = true;
 
-            //foreach (DataRow row in dt.Rows)
-            //{
-            //    if (row["Photo"] != DBNull.Value)
-            //    {
-            //        byte[] imgBytes = (byte[])row["Photo"];
-            //        using (MemoryStream ms = new MemoryStream(imgBytes))
-            //        {
-            //            row["PhotoImage"] = Image.FromStream(ms);
-            //        }
-            //    }
-            //    else
-            //    {
-            //        row["PhotoImage"] = null;
-            //    }
-            //}
 
 
             DataGridViewAllPatients.DataSource = dt;
             DataGridViewAllPatients.Columns["IsDeceased"].ReadOnly = true;
             DataGridViewAllPatients.Columns["IsDeceased"].HeaderText = "Deceased?";
             DataGridViewAllPatients.FirstDisplayedScrollingRowIndex = 0; // بيخلى اول صف يظهر هو رقم صفر يعنى الاول عشان لو كنت عامل سكرول قبل كده وبعدين عملت ريلود او ريفريش يظهر اول صف مش الصف اللى كنت واقف عليه
-            DataGridViewAllPatients.AutoGenerateColumns = true;
             // لعمل ريفريش DataGridViewAllpatients.Refresh  ده مش بيجيب بيانات جديدة من الداتابيز بس بيعييد رسسم الجريد 
             //لعمل ريلود DataGridViewAllPatients.DataSource=dt; لو مسحت مريض مش هيظهر فى الريفريش وهيظهر فى الريلود
 
+            ///////////// make button column view photos
 
+            DataGridViewButtonColumn btn = new DataGridViewButtonColumn();
+            btn.Name = "ShowPhoto";
+            btn.HeaderText = "Photo";
+            btn.Text = "View";
+            btn.UseColumnTextForButtonValue = true; // بيخلى الرز يظهر عليه  التيكست بتاعه اللى هو view
+            if(!DataGridViewAllPatients.Columns.Contains("ShowPhoto"))
+            {
+                DataGridViewAllPatients.Columns.Add(btn);
+            }
+            /////////////
 
-            ((DataGridViewImageColumn)DataGridViewAllPatients.Columns["Photo"]).ImageLayout = DataGridViewImageCellLayout.Zoom;
+          //  ((DataGridViewImageColumn)DataGridViewAllPatients.Columns["Photo"]).ImageLayout = DataGridViewImageCellLayout.Zoom;
 
             // DataGridViewAllPatients.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             //   DataGridViewAllPatients.AutoSizeRowsMode = DataGridViewAutoSizeRowsMode.AllCells;
@@ -81,10 +74,14 @@ namespace Nephro_WinForm
 
         private Image ByteToImage(byte[] imgBytes)
         {
-            Image img = null;
-            using (MemoryStream ms = new MemoryStream(imgBytes)) { img = Image.FromStream(ms); }
+            if (imgBytes != null)
+            {
+                Image img = null;
+                using (MemoryStream ms = new MemoryStream(imgBytes)) { img = Image.FromStream(ms); }
 
-            return img;
+                return img;
+            }
+            else { return null; }
         }
 
 
@@ -98,9 +95,12 @@ namespace Nephro_WinForm
                     var col = DataGridViewAllPatients.Columns[e.ColumnIndex];
 
                     // تأكد إن العمود فعلاً هو عمود الصور
-                    if (col.Name == "Photo" && DataGridViewAllPatients.Rows[e.RowIndex].Cells[e.ColumnIndex].Value is byte[] imgbyte)
+                    if (col.Name == "ShowPhoto")
                     {
-                        Image img = ByteToImage(imgbyte);
+                        int id = Convert.ToInt32(DataGridViewAllPatients.CurrentRow.Cells["ID"].Value);
+                        Image img = ByteToImage(clsPatients.GetPhoto(id));
+                        if (img == null)
+                            return;
 
                         imgPreviewForm = new Form();
                         imgPreviewForm.FormBorderStyle = FormBorderStyle.None;

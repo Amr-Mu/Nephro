@@ -75,9 +75,11 @@
             this.txtFirstName.Location = new System.Drawing.Point(246, 97);
             this.txtFirstName.Name = "txtFirstName";
             this.txtFirstName.PlaceholderText = "";
+            this.txtFirstName.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.txtFirstName.SelectedText = "";
             this.txtFirstName.Size = new System.Drawing.Size(196, 25);
             this.txtFirstName.TabIndex = 0;
+            this.txtFirstName.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // txtLastName
             // 
@@ -94,9 +96,11 @@
             this.txtLastName.Location = new System.Drawing.Point(246, 143);
             this.txtLastName.Name = "txtLastName";
             this.txtLastName.PlaceholderText = "";
+            this.txtLastName.RightToLeft = System.Windows.Forms.RightToLeft.Yes;
             this.txtLastName.SelectedText = "";
             this.txtLastName.Size = new System.Drawing.Size(196, 25);
             this.txtLastName.TabIndex = 1;
+            this.txtLastName.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
             // txtPhoneNumber
             // 
